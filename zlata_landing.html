@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Майстер-клас «ZLATA» — плетіння сумочки з джуту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F7F3EC;
+    --cream-deep:#F0E9DD;
+    --ink:#3A332C;
+    --ink-soft:#6B5F52;
+    --jute:#A87D52;
+    --jute-deep:#8B6239;
+    --sand:#C9A876;
+    --white:#FFFFFF;
+    --line:rgba(58,51,44,0.14);
+    --olive:#4B5740;
+    --olive-deep:#3C4632;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Jost',sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:560px;margin:0 auto;}
+  .eyebrow{
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:0.32em;
+    text-transform:uppercase;
+    color:var(--jute-deep);
+    text-align:center;
+  }
+  h1,h2,h3{
+    font-family:'Cormorant',serif;
+    font-weight:400;
+    letter-spacing:0.04em;
+  }
+  .display{
+    font-size:13px;
+    letter-spacing:0.38em;
+    text-transform:uppercase;
+    font-family:'Jost',sans-serif;
+    font-weight:400;
+    color:var(--ink-soft);
+  }
+
+  .hero{
+    position:relative;
+    padding:56px 24px 0;
+    text-align:center;
+  }
+  .hero-eyebrow{margin-bottom:18px;}
+  .hero-title{
+    font-size:44px;
+    line-height:1.1;
+    margin:0 0 14px;
+    color:var(--ink);
+  }
+  .hero-title em{
+    font-style:normal;
+    color:var(--jute-deep);
+  }
+  .hero-sub{
+    font-size:15px;
+    color:var(--ink-soft);
+    max-width:380px;
+    margin:0 0 32px;
+    font-weight:300;
+    text-align:left;
+  }
+  .hero-photo{
+    width:100%;
+    aspect-ratio:4/5;
+    background:linear-gradient(180deg, #E4D9C7 0%, #D9C9AE 100%);
+    border-radius:2px;
+    position:relative;
+    overflow:hidden;
+    margin-bottom:0;
+  }
+  .hero-photo svg{position:absolute;inset:0;width:100%;height:100%;}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+
+  .price-block{
+    text-align:center;
+    padding:40px 24px 44px;
+    background:var(--white);
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+  }
+  .price-row{
+    display:flex;
+    align-items:baseline;
+    justify-content:center;
+    gap:14px;
+    margin:6px 0 26px;
+  }
+  .price-old{
+    font-family:'Cormorant',serif;
+    font-size:22px;
+    color:var(--ink-soft);
+    text-decoration:line-through;
+    text-decoration-color:var(--jute);
+    opacity:0.6;
+  }
+  .price-new{
+    font-family:'Cormorant',serif;
+    font-size:38px;
+    color:var(--jute-deep);
+  }
+  .btn{
+    display:inline-block;
+    background:var(--olive);
+    color:var(--white);
+    font-family:'Jost',sans-serif;
+    font-size:12px;
+    letter-spacing:0.22em;
+    text-transform:uppercase;
+    text-decoration:none;
+    padding:16px 36px;
+    border-radius:999px;
+    transition:opacity .2s ease;
+  }
+  .btn:hover{opacity:0.86;}
+  .price-note{
+    margin-top:16px;
+    font-size:12px;
+    color:var(--ink-soft);
+    letter-spacing:0.04em;
+  }
+
+  .countdown{text-align:center;margin-top:26px;}
+  .countdown-label{margin-bottom:14px;}
+  .countdown-row{display:flex;justify-content:center;gap:12px;}
+  .countdown-unit{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-width:56px;
+    padding:10px 4px 9px;
+    border:1px solid var(--line);
+  }
+  .countdown-num{
+    font-family:'Cormorant',serif;
+    font-size:26px;
+    color:var(--jute-deep);
+    line-height:1;
+  }
+  .countdown-cap{
+    font-size:9.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--ink-soft);
+    margin-top:5px;
+  }
+
+  .section{
+    padding:64px 24px;
+  }
+  .section.alt{background:var(--cream-deep);}
+  .section-head{
+    text-align:center;
+    margin-bottom:40px;
+  }
+  .section-eyebrow{
+    margin-bottom:10px;
+  }
+  .section-title{
+    font-size:30px;
+    color:var(--ink);
+  }
+
+  .result-list{list-style:none;}
+  .result-list li{
+    display:flex;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .result-list li:last-child{border-bottom:none;}
+  .result-mark{
+    flex-shrink:0;
+    width:22px;height:22px;
+    border:1px solid var(--jute);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    margin-top:1px;
+  }
+  .result-mark svg{width:9px;height:9px;}
+
+  .qualify-list{list-style:none;}
+  .qualify-list li{
+    display:flex;
+    gap:16px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+    font-size:15px;
+    color:var(--ink-soft);
+  }
+  .qualify-list li:last-child{border-bottom:none;}
+  .qualify-mark{
+    flex-shrink:0;
+    width:6px;height:6px;
+    border-radius:50%;
+    background:var(--sand);
+    margin-top:8px;
+  }
+
+  .included-card{
+    display:flex;
+    gap:16px;
+    padding:22px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .included-card:last-child{border-bottom:none;}
+  .included-num{
+    font-family:'Cormorant',serif;
+    font-size:22px;
+    color:var(--sand);
+    flex-shrink:0;
+    width:34px;
+  }
+  .included-title{
+    font-family:'Cormorant',serif;
+    font-size:18px;
+    color:var(--ink);
+    margin-bottom:5px;
+  }
+  .included-text{
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  .testimonial-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:24px 22px;
+    margin-bottom:14px;
+  }
+  .testimonial-card:last-child{margin-bottom:0;}
+  .testimonial-text{
+    font-size:14px;
+    color:var(--ink-soft);
+    font-style:italic;
+    margin-bottom:12px;
+  }
+  .testimonial-name{
+    font-size:12px;
+    letter-spacing:0.06em;
+    color:var(--jute-deep);
+  }
+  .testimonial-note{
+    text-align:left;
+    font-size:12px;
+    color:var(--ink-soft);
+    opacity:0.75;
+    margin-top:6px;
+  }
+
+  .carousel-wrap{margin:0 -24px;}
+  .carousel-track{
+    display:flex;
+    gap:12px;
+    overflow-x:auto;
+    scroll-snap-type:x mandatory;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:none;
+    padding:0 24px 6px;
+  }
+  .carousel-track::-webkit-scrollbar{display:none;}
+  .carousel-slide{
+    flex:0 0 76%;
+    aspect-ratio:4/5;
+    scroll-snap-align:center;
+    border-radius:1px;
+    overflow:hidden;
+    background:var(--cream-deep);
+  }
+  .carousel-slide img{width:100%;height:100%;object-fit:cover;display:block;}
+  .carousel-dots{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    margin-top:18px;
+  }
+  .carousel-dots .dot{
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--line);
+    transition:background .2s ease, transform .2s ease;
+  }
+  .carousel-dots .dot.active{background:var(--jute-deep);transform:scale(1.3);}
+  .gallery-caption{
+    text-align:left;
+    font-size:12.5px;
+    color:var(--ink-soft);
+    margin-top:16px;
+    letter-spacing:0.02em;
+  }
+
+  .author{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center;
+    gap:22px;
+  }
+  .author-photo{
+    width:104px;height:104px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#E6DBC6,#D2BD9C);
+    flex-shrink:0;
+    position:relative;
+    overflow:hidden;
+  }
+  .author-photo img{width:100%;height:100%;object-fit:cover;display:block;}
+  .author-heading{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:6px;
+  }
+  .author-name{
+    font-size:26px;
+    color:var(--ink);
+  }
+  .author-role{
+    font-size:11px;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--jute);
+  }
+  .author-text{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    max-width:420px;
+    text-align:left;
+  }
+
+  .step{
+    display:grid;
+    grid-template-columns:64px 1fr;
+    gap:18px;
+    padding:26px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .step:last-child{border-bottom:none;}
+  .step-num{
+    font-family:'Cormorant',serif;
+    font-size:32px;
+    color:var(--sand);
+    line-height:1;
+  }
+  .step-title{
+    font-family:'Cormorant',serif;
+    font-size:19px;
+    color:var(--ink);
+    margin-bottom:6px;
+  }
+  .step-text{
+    font-size:14px;
+    color:var(--ink-soft);
+  }
+
+  .bonus-card{
+    background:var(--white);
+    border:1px solid var(--line);
+    padding:26px 24px;
+    margin-bottom:14px;
+  }
+  .bonus-card:last-child{margin-bottom:0;}
+  .bonus-eyebrow{
+    font-size:10px;
+    letter-spacing:0.24em;
+    text-transform:uppercase;
+    color:var(--jute);
+    margin-bottom:10px;
+  }
+  .bonus-title{
+    font-family:'Cormorant',serif;
+    font-size:20px;
+    color:var(--ink);
+    margin-bottom:8px;
+  }
+  .bonus-text{
+    font-size:13.5px;
+    color:var(--ink-soft);
+  }
+
+  .flow-text{
+    font-size:14.5px;
+    color:var(--ink-soft);
+    text-align:left;
+    max-width:420px;
+    margin:0;
+  }
+  .flow-text + .flow-text{margin-top:18px;}
+
+  .faq-item{
+    border-bottom:1px solid var(--line);
+  }
+  .faq-item:last-child{border-bottom:none;}
+  .faq-q{
+    width:100%;
+    text-align:left;
+    background:none;
+    border:none;
+    font-family:'Jost',sans-serif;
+    font-size:15px;
+    color:var(--ink);
+    padding:20px 4px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    cursor:pointer;
+    gap:16px;
+  }
+  .faq-q .plus{
+    flex-shrink:0;
+    width:18px;height:18px;
+    position:relative;
+  }
+  .faq-q .plus::before,.faq-q .plus::after{
+    content:'';
+    position:absolute;
+    background:var(--jute-deep);
+    transition:transform .25s ease;
+  }
+  .faq-q .plus::before{left:0;top:8px;width:18px;height:1px;}
+  .faq-q .plus::after{left:8px;top:0;width:1px;height:18px;}
+  .faq-item.open .plus::after{transform:rotate(90deg);}
+  .faq-a{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .25s ease;
+  }
+  .faq-a p{
+    font-size:13.5px;
+    color:var(--ink-soft);
+    padding:0 4px 20px;
+  }
+
+  .footer{
+    text-align:left;
+    padding:48px 24px 56px;
+  }
+  .footer-legal{
+    font-size:11px;
+    color:var(--ink-soft);
+    opacity:0.7;
+    max-width:440px;
+    margin:24px 0 0;
+    line-height:1.6;
+  }
+
+  .divider{
+    display:flex;align-items:center;justify-content:center;
+    gap:10px;
+    margin:8px 0 0;
+  }
+  .divider span{width:4px;height:4px;border-radius:50%;background:var(--sand);}
+
+  @media (min-width:600px){
+    .hero-title{font-size:52px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="hero-eyebrow display">майстер-клас із джуту</div>
+    <h1 class="hero-title">Сумочка<br><em>«ZLATA»</em></h1>
+    <p class="hero-sub">Кругла сумочка з джуту, сплетена власноруч — петля за петлею, у своєму темпі, з підтримкою на кожному кроці</p>
+  </section>
+
+  <div style="padding:0 24px;">
+    <div class="hero-photo">
+      <img src="images/zlata-4.jpg" alt="Готова сумочка ZLATA, сплетена з джуту">
+    </div>
+  </div>
+
+  <section class="price-block">
+    <div class="display" style="margin-bottom:8px;">приєднатись зі знижкою</div>
+    <div class="price-row">
+      <span class="price-old">1 200 грн</span>
+      <span class="price-new">650 грн</span>
+    </div>
+    <a href="https://t.me/Synychka_mk_Zlata_bot?start=zlata_landing" class="btn">Розпочати плетіння</a>
+    <p class="price-note">Бонус — знижка −30% на наступний майстер-клас</p>
+
+    <div class="countdown">
+      <div class="display countdown-label">до закінчення акції залишилось</div>
+      <div class="countdown-row">
+        <div class="countdown-unit"><span class="countdown-num cd-hours">00</span><span class="countdown-cap">год</span></div>
+        <div class="countdown-unit"><span class="countdown-num cd-minutes">00</span><span class="countdown-cap">хв</span></div>
+        <div class="countdown-unit"><span class="countdown-num cd-seconds">00</span><span class="countdown-cap">сек</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <div class="display section-eyebrow">готові роботи</div>
+      <h2 class="section-title">Таку сумочку ви сплетете самі</h2>
+    </div>
+    <div class="carousel-wrap">
+      <div class="carousel-track" id="zlataCarousel">
+        <div class="carousel-slide"><img src="images/zlata-2.jpg" alt="Учасниця МК тримає готову сумочку ZLATA"></div>
+        <div class="carousel-slide"><img src="images/zlata-4.jpg" alt="Сумочка ZLATA в руках, крупним планом"></div>
+        <div class="carousel-slide"><img src="images/zlata-1.jpg" alt="Текстура плетіння джутової сумочки ZLATA"></div>
+        <div class="carousel-slide"><img src="images/zlata-3.jpg" alt="Готова сумочка ZLATA на світлому тлі"></div>
+        <div class="carousel-slide"><img src="images/zlata-5.jpg" alt="Дві готові сумочки ZLATA різних розмірів"></div>
+      </div>
+      <div class="carousel-dots" id="zlataDots">
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+    </div>
+    <p class="gallery-caption">Кожна сумочка — трохи інша, бо плете її саме ваша рука. Гортайте →</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="display section-eyebrow">у результаті ви</div>
+      <h2 class="section-title">Сплетете сумочку власними руками</h2>
+    </div>
+    <ul class="result-list">
+      <li><span class="result-mark"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="#A87D52" stroke-width="1.4"/></svg></span>
+        Власноруч сплетете круглу сумочку з джуту — від першої петлі до фурнітури</li>
+      <li><span class="result-mark"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="#A87D52" stroke-width="1.4"/></svg></span>
+        Зрозумієте логіку плетіння і зможете повторити вже будь-яку форму самостійно</li>
+      <li><span class="result-mark"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="#A87D52" stroke-width="1.4"/></svg></span>
+        Навчитесь виправляти типові складнощі: звуження, фальш-петлю, форму денця</li>
+      <li><span class="result-mark"><svg viewBox="0 0 12 12" fill="none"><path d="M2 6L5 9L10 3" stroke="#A87D52" stroke-width="1.4"/></svg></span>
+        Відчуєте підтримку на кожному кроці — ви ніколи не залишитесь сам на сам зі складнощами</li>
+    </ul>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <div class="display section-eyebrow">цей мк для вас, якщо ви</div>
+      <h2 class="section-title">Впізнаєте себе хоч в одному з пунктів</h2>
+    </div>
+    <ul class="qualify-list">
+      <li><span class="qualify-mark"></span>Хочете створити стильний аксесуар власноруч, навіть якщо тримаєте джут вперше</li>
+      <li><span class="qualify-mark"></span>Шукаєте спокійне хобі, яке заспокоює і дає результат, відчутний буквально на дотик</li>
+      <li><span class="qualify-mark"></span>Прагнете опанувати техніку, яку потім повторите для подарунків — чи на продаж</li>
+      <li><span class="qualify-mark"></span>Бажаєте здивувати близьких виробом, який неможливо просто купити в магазині</li>
+      <li><span class="qualify-mark"></span>Хочете одразу отримати акуратний результат, не витрачаючи тижні на спроби й помилки</li>
+    </ul>
+  </section>
+
+  <section class="section">
+    <div class="author">
+      <div class="author-photo"><img src="images/author.jpg" alt="Ірина Яконюк — засновниця бренду SYNYCHKA" onerror="this.style.display='none'"></div>
+      <div class="author-heading">
+        <h2 class="author-name">Ірина Яконюк</h2>
+        <div class="author-role">засновниця бренду SYNYCHKA</div>
+      </div>
+      <p class="author-text">Мій шлях почався у 2014 році — після народження старшого сина я нарешті дозволила собі втілити давню мрію й почала створювати сумки з натурального джуту, де сучасна форма поєднується з природною фактурою. Назву бренду підказали мої діти — на честь синички, пташки, яку любить уся наша родина; з того часу мене й саму часто називають Іриною Синичкою. Я вірю, що стиль і турбота про планету можуть іти пліч-о-пліч — і в цьому майстер-класі ви відчуєте це на власних руках.</p>
+      <a href="https://t.me/Synychka_mk_Zlata_bot?start=zlata_landing" class="btn">Розпочати плетіння</a>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <div class="display section-eyebrow">формат майстер-класу</div>
+      <h2 class="section-title">Що входить у майстер-клас</h2>
+    </div>
+    <div class="included-card">
+      <div class="included-num">01</div>
+      <div>
+        <div class="included-title">Покроковий бот-провідник</div>
+        <p class="included-text">У Telegram-боті кожен етап показаний детально й послідовно — зрозуміло навіть тим, хто плете вперше.</p>
+      </div>
+    </div>
+    <div class="included-card">
+      <div class="included-num">02</div>
+      <div>
+        <div class="included-title">Текст і фото на кожному кроці</div>
+        <p class="included-text">До кожного відео — текстова інструкція з фото, щоб точно бачити, як має виглядати результат.</p>
+      </div>
+    </div>
+    <div class="included-card">
+      <div class="included-num">03</div>
+      <div>
+        <div class="included-title">Доступ без обмеження в часі</div>
+        <p class="included-text">Матеріали залишаються у вас — повертайтесь і переглядайте будь-який етап знову, коли захочете.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="display section-eyebrow">етапи майстер-класу</div>
+      <h2 class="section-title">Чотири кроки до готової сумочки</h2>
+    </div>
+
+    <div class="step">
+      <div class="step-num">01</div>
+      <div>
+        <div class="step-title">Плетення стінок</div>
+        <p class="step-text">Формуєте основу майбутньої сумочки — рівне, щільне плетення без перекосів.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div>
+        <div class="step-title">Плетення дна</div>
+        <p class="step-text">Створюєте кругле денце потрібного розміру, яке тримає форму.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div>
+        <div class="step-title">З'єднання деталей</div>
+        <p class="step-text">З'єднуєте стінки і денце — сумочка набуває свого остаточного вигляду.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div>
+        <div class="step-title">Фурнітура</div>
+        <p class="step-text">Кріпите ремінець і застібку — фінальний штрих перед готовою роботою.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <div class="display section-eyebrow">додатково</div>
+      <h2 class="section-title">Що ви отримаєте ще</h2>
+    </div>
+
+    <div class="bonus-card">
+      <div class="bonus-eyebrow">бонус 01</div>
+      <div class="bonus-title">Підтримка на кожному етапі</div>
+      <p class="bonus-text">Готові відео-рішення для типових складнощів: звуження форми, фальш-петля, закінчення мотузки.</p>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-eyebrow">бонус 02</div>
+      <div class="bonus-title">Знижка −30% на наступний майстер-клас</div>
+      <p class="bonus-text">Після завершення курсу ви отримаєте персональний промокод, дійсний 14 днів.</p>
+    </div>
+    <div class="bonus-card">
+      <div class="bonus-eyebrow">бонус 03</div>
+      <div class="bonus-title">Догляд за виробом</div>
+      <p class="bonus-text">Відео-рекомендації, як зберегти форму та колір сумочки якнайдовше.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="display section-eyebrow">відгуки учасниць</div>
+      <h2 class="section-title">Що кажуть ті, хто вже сплів свою сумочку</h2>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">«[Текст відгуку учасниці — встав справжній, коли отримаєш від клієнтки]»</p>
+      <div class="testimonial-name">Ім'я, вік</div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">«[Текст відгуку учасниці — встав справжній, коли отримаєш від клієнтки]»</p>
+      <div class="testimonial-name">Ім'я, вік</div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">«[Текст відгуку учасниці — встав справжній, коли отримаєш від клієнтки]»</p>
+      <div class="testimonial-name">Ім'я, вік</div>
+    </div>
+    <p class="testimonial-note">Тимчасові картки — заміни текст і додай фото, коли зберешся перші відгуки</p>
+  </section>
+
+  <section class="section alt">
+    <div class="section-head">
+      <div class="display section-eyebrow">як проходить навчання</div>
+    </div>
+    <p class="flow-text">Після оплати ви отримуєте доступ до бота в Telegram, який веде вас крок за кроком — у власному темпі, без жорсткого графіка.</p>
+    <p class="flow-text">Якщо зупинитесь — бот м'яко нагадає і допоможе повернутись саме туди, де ви зупинились.</p>
+    <p class="flow-text">Доступ до матеріалів залишається у вас — повертайтесь і переглядайте будь-який етап знову.</p>
+  </section>
+
+  <section class="price-block">
+    <div class="display" style="margin-bottom:8px;">приєднуйтесь вже зараз</div>
+    <div class="price-row">
+      <span class="price-old">1 200 грн</span>
+      <span class="price-new">650 грн</span>
+    </div>
+    <a href="https://t.me/Synychka_mk_Zlata_bot?start=zlata_landing" class="btn">Розпочати плетіння</a>
+
+    <div class="countdown">
+      <div class="display countdown-label">до закінчення акції залишилось</div>
+      <div class="countdown-row">
+        <div class="countdown-unit"><span class="countdown-num cd-hours">00</span><span class="countdown-cap">год</span></div>
+        <div class="countdown-unit"><span class="countdown-num cd-minutes">00</span><span class="countdown-cap">хв</span></div>
+        <div class="countdown-unit"><span class="countdown-num cd-seconds">00</span><span class="countdown-cap">сек</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div class="display section-eyebrow">питання — відповіді</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Чи впораюсь, якщо ніколи не плела?<span class="plus"></span></button>
+      <div class="faq-a"><p>Так. Курс побудований покроково — кожен етап має детальне відео та текстову інструкцію. Якщо щось не вийде, у боті є готові рішення для типових складнощів.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Які матеріали потрібні і де їх купити?<span class="plus"></span></button>
+      <div class="faq-a"><p>Повний список матеріалів ви отримаєте одразу після старту, разом із порадами де їх придбати.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Чи можна проходити у своєму темпі?<span class="plus"></span></button>
+      <div class="faq-a"><p>Так, доступ до уроків не обмежений по часу — ви самостійно обираєте, коли і скільки приділяти плетінню.</p></div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Якщо виникнуть питання — є підтримка?<span class="plus"></span></button>
+      <div class="faq-a"><p>Звісно. У боті завжди доступна кнопка зв'язку — я особисто відповім, як тільки звільнюсь.</p></div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="divider"><span></span><span></span><span></span></div>
+    <p style="font-size:12px;color:var(--ink-soft);margin-top:18px;">ФОП Яконюк Ірина Сергіївна · РНОКПП 3232014389</p>
+    <p class="footer-legal">Інформація на цій сторінці має освітній характер. Результат залежить від ваших навичок, уважності та дотримання рекомендацій курсу. Повні умови — у <a href="oferta.pdf" style="color:var(--ink-soft);text-decoration:underline;">договорі публічної оферти</a>.</p>
+  </footer>
+
+</div>
+
+<script>
+function toggleFaq(btn){
+  var item = btn.parentElement;
+  var answer = item.querySelector('.faq-a');
+  var isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(function(el){
+    el.classList.remove('open');
+    el.querySelector('.faq-a').style.maxHeight = null;
+  });
+  if(!isOpen){
+    item.classList.add('open');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+(function(){
+  var track = document.getElementById('zlataCarousel');
+  var dotsWrap = document.getElementById('zlataDots');
+  if(!track || !dotsWrap) return;
+  var dots = dotsWrap.querySelectorAll('.dot');
+  var slides = track.querySelectorAll('.carousel-slide');
+
+  function updateActiveDot(){
+    var trackCenter = track.scrollLeft + track.clientWidth / 2;
+    var closestIndex = 0;
+    var closestDist = Infinity;
+    slides.forEach(function(slide, i){
+      var slideCenter = slide.offsetLeft + slide.clientWidth / 2;
+      var dist = Math.abs(slideCenter - trackCenter);
+      if(dist < closestDist){ closestDist = dist; closestIndex = i; }
+    });
+    dots.forEach(function(d, i){ d.classList.toggle('active', i === closestIndex); });
+  }
+
+  var ticking = false;
+  track.addEventListener('scroll', function(){
+    if(!ticking){
+      window.requestAnimationFrame(function(){ updateActiveDot(); ticking = false; });
+      ticking = true;
+    }
+  });
+
+  dots.forEach(function(dot, i){
+    dot.style.cursor = 'pointer';
+    dot.addEventListener('click', function(){
+      slides[i].scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+    });
+  });
+})();
+
+(function(){
+  // тривалість акції в годинах — зміни тут, якщо потрібно інший строк
+  var HOURS = 48;
+  var KEY = 'zlataDeadline';
+
+  function pad(n){ return n < 10 ? '0' + n : '' + n; }
+
+  var deadline = parseInt(localStorage.getItem(KEY), 10);
+  if(!deadline || deadline < Date.now()){
+    deadline = Date.now() + HOURS * 60 * 60 * 1000;
+    localStorage.setItem(KEY, deadline);
+  }
+
+  function tick(){
+    var diff = deadline - Date.now();
+    if(diff <= 0){
+      deadline = Date.now() + HOURS * 60 * 60 * 1000;
+      localStorage.setItem(KEY, deadline);
+      diff = deadline - Date.now();
+    }
+    var h = Math.floor(diff / 3600000);
+    var m = Math.floor((diff % 3600000) / 60000);
+    var s = Math.floor((diff % 60000) / 1000);
+    document.querySelectorAll('.cd-hours').forEach(function(el){ el.textContent = pad(h); });
+    document.querySelectorAll('.cd-minutes').forEach(function(el){ el.textContent = pad(m); });
+    document.querySelectorAll('.cd-seconds').forEach(function(el){ el.textContent = pad(s); });
+  }
+
+  tick();
+  setInterval(tick, 1000);
+})();
+</script>
+
+</body>
+</html>
