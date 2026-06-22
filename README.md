@@ -1,1 +1,1 @@
-# -SYNYCHKA_Zlata-landing
+SYNYCHKA_Zlata-landing
